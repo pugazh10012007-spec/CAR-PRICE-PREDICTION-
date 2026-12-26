@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Price Predictor</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#f1f5f9;margin:0;padding:24px;color:#0f172a}
+  main{max-width:640px;margin:auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 30px #0001}
+  h1{margin:0 0 4px}
+  form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+  input,select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px}
+  button{grid-column:1/-1;padding:13px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-size:16px;cursor:pointer}
+  .result,.error{margin-top:20px;padding:16px;border-radius:10px;text-align:center}
+  .result{background:#dcfce7;font-size:24px;font-weight:700}
+  .error{background:#fee2e2}
+  small{color:#64748b}
+</style>
+</head>
+<body>
+<main>
+  <h1>Used Car Price Predictor</h1>
+  <small>{{ metrics.best_model }} | test R² {{ "%.3f"|format(metrics.test_r2) }} | trained on {{ metrics.rows }} cars</small>
+  {% if price is not none %}<div class="result">Estimated price: ₹ {{ "{:,.0f}".format(price) }}</div>{% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">
+    {% for f in fields %}
+    <div>
+      <label for="{{ f.name }}">{{ f.label }}</label>
+      {% if f.options is not none %}
+      <select id="{{ f.name }}" name="{{ f.name }}">
+        {% for o in f.options %}<option {% if values.get(f.name) == o %}selected{% endif %}>{{ o }}</option>{% endfor %}
+      </select>
+      {% else %}
+      <input id="{{ f.name }}" name="{{ f.name }}" type="number" required step="{{ f.step }}"
+             min="{{ f.min }}" max="{{ f.max }}" value="{{ values.get(f.name, f.default) }}">
+      {% endif %}
+    </div>
+    {% endfor %}
+    <button type="submit">Predict Price</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "dataset": "Car details v3.csv",
+  "rows": 6926,
+  "best_model": "Gradient Boosting",
+  "cv_r2": {
+    "Linear Regression": 0.8701426083538812,
+    "Ridge Regression": 0.8674912642373751,
+    "Random Forest": 0.8765468284111279,
+    "Gradient Boosting": 0.8850296442336184
+  },
+  "test_r2": 0.9341798587421295,
+  "test_mae": 71423.05220605896,
+  "test_rmse": 120148.99306818463
+}
